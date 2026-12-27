@@ -23,7 +23,7 @@ app.get("/", (req, res) => {
   res.sendFile(__dirname + "/public/" + startPage);
 });
 
-const { addTask} = require('./utils/LeongLokYeeUtil')
+const { addTask } = require('./utils/LeongLokYeeUtil')
 app.post('/add-task', addTask);
 
 const {
@@ -34,11 +34,15 @@ const {
 app.put("/edit-task/:id", editTask);
 app.delete("/delete-task/:id", deleteTask);
 
-server = app.listen(PORT, function () {
-  const address = server.address();
-  const baseUrl = `http://${
-    address.address == "::" ? "localhost" : address.address
-  }:${address.port}`;
-  console.log(`Demo project at: ${baseUrl}`);
-});
+let server;
+
+if (process.env.NODE_ENV !== "test") {
+  server = app.listen(PORT, function () {
+    const address = server.address();
+    const baseUrl = `http://${address.address == "::" ? "localhost" : address.address
+      }:${address.port}`;
+    console.log(`Demo project at: ${baseUrl}`);
+  });
+}
+
 module.exports = { app, server };
